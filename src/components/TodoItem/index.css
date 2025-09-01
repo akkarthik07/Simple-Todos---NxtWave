@@ -1,0 +1,23 @@
+/* Write your CSS here */
+
+.todo-item {
+  list-style-type: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.todo-title {
+  font-size: 16px;
+  color: #000000;
+}
+
+.delete-button {
+  background-color: transparent;
+  color: #ff0b37;
+  border: 1px solid #ff0b37;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
