@@ -1,23 +1,122 @@
-/* Write your CSS here */
+/* Base Styles */
+.app-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.todo-container {
+  width: 500px;
+  background-color: #f9f9f9;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 24px;
+}
+
+/* Input Section */
+.input-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.todo-input {
+  flex-grow: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.add-button {
+  padding: 8px 14px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.add-button:hover {
+  background-color: #43a047;
+}
+
+/* Todo List */
+.todo-list {
+  list-style-type: none;
+  padding: 0;
+}
 
 .todo-item {
   list-style-type: none;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background-color: #fff;
+}
+
+.todo-checkbox {
+  cursor: pointer;
+  margin-right: 10px;
 }
 
 .todo-title {
+  flex-grow: 1;
   font-size: 16px;
   color: #000000;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.edit-input {
+  flex-grow: 1;
+  padding: 6px;
+  font-size: 14px;
+  margin-right: 10px;
+}
+
+/* Buttons */
+.edit-button,
+.delete-button {
+  margin-left: 10px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.edit-button {
+  background-color: #2196f3;
+  color: white;
+  border: 1px solid #2196f3;
+}
+
+.edit-button:hover {
+  background-color: #1976d2;
 }
 
 .delete-button {
   background-color: transparent;
   color: #ff0b37;
   border: 1px solid #ff0b37;
-  border-radius: 4px;
-  padding: 6px 12px;
-  cursor: pointer;
+}
+
+.delete-button:hover {
+  background-color: #ffebee;
 }

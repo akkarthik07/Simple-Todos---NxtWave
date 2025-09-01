@@ -1,24 +1,84 @@
-// Write your code here
+import {Component} from 'react'
 import './index.css'
 
-const TodoItem = props => {
-  // Step 1: Get the data from props
-  const {todoDetails, onDeleteTodo} = props
-  const {id, title} = todoDetails
+class TodoItem extends Component {
+  state = (() => {
+    const {todoDetails} = this.props
+    return {
+      isEditing: false,
+      editValue: todoDetails.title,
+    }
+  })()
 
-  // Step 2: Define the function to call when Delete is clicked
-  const handleDelete = () => {
-    onDeleteTodo(id) // Tell parent to delete this item using its ID
+  handleDelete = () => {
+    const {onDeleteTodo, todoDetails} = this.props
+    const {id} = todoDetails
+    onDeleteTodo(id)
   }
 
-  return (
-    <li className="todo-item">
-      <p className="todo-title">{title}</p>
-      <button type="button" className="delete-button" onClick={handleDelete}>
-        Delete
-      </button>
-    </li>
-  )
+  handleToggle = () => {
+    const {onToggleComplete, todoDetails} = this.props
+    const {id} = todoDetails
+    onToggleComplete(id)
+  }
+
+  handleEditSave = () => {
+    const {isEditing, editValue} = this.state
+    const {onEditTodo, todoDetails} = this.props
+    const {id} = todoDetails
+
+    if (isEditing) {
+      onEditTodo(id, editValue)
+    }
+    this.setState({isEditing: !isEditing})
+  }
+
+  handleChange = event => {
+    this.setState({editValue: event.target.value})
+  }
+
+  render() {
+    const {todoDetails} = this.props
+    const {id, title, completed} = todoDetails
+    const {isEditing, editValue} = this.state
+
+    return (
+      <li className="todo-item">
+        <input
+          type="checkbox"
+          checked={completed}
+          onChange={this.handleToggle}
+          className="todo-checkbox"
+        />
+        {isEditing ? (
+          <input
+            type="text"
+            value={editValue}
+            onChange={this.handleChange}
+            className="edit-input"
+          />
+        ) : (
+          <p className={`todo-title ${completed ? 'completed' : ''}`}>
+            {title}
+          </p>
+        )}
+        <button
+          type="button"
+          className="edit-button"
+          onClick={this.handleEditSave}
+        >
+          {isEditing ? 'Save' : 'Edit'}
+        </button>
+        <button
+          type="button"
+          className="delete-button"
+          onClick={this.handleDelete}
+        >
+          Delete
+        </button>
+      </li>
+    )
+  }
 }
 
 export default TodoItem
